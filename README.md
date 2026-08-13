@@ -48,6 +48,13 @@ The site deploys from a GitHub repository, so updates later are just
 
    (This folder is already a git repository with the site committed.)
 
+   If `git push` asks for a password or fails with an authentication error:
+   GitHub no longer accepts account passwords on the command line. The
+   easiest fix is the free [GitHub Desktop](https://desktop.github.com) app —
+   sign in, choose **Add Existing Repository**, pick this folder, and click
+   **Push**. (Alternatively, create a Personal Access Token at
+   github.com/settings/tokens and paste it when prompted for a password.)
+
 ### Step 2 — Connect the repository to Vercel
 
 1. Go to <https://vercel.com/signup> and choose **Continue with GitHub**.

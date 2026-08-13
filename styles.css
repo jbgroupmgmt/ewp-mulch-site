@@ -9,6 +9,7 @@
   --green: #313427;
   --green-2: #40452F;
   --tan: #937C4F;
+  --tan-text: #7A6640; /* darkened tan for body-size text: 5.0:1 on cream */
   --tan-soft: #C9BA94;
   --line: #E1D8C1;
   --ink: #2E3126;
@@ -246,10 +247,16 @@ a { color: var(--green); }
     border-bottom: 1px solid var(--line);
   }
   .site-nav li:last-child a { border-bottom: none; }
-  .site-nav a[aria-current="page"] { color: var(--tan); }
+  .site-nav a[aria-current="page"] { color: var(--tan-text); }
 }
 
+/* The header must hold the full phone number at every width. Measured
+   min-content: name+phone+menu needs ~340px, tree+phone+menu ~290px. */
+@media (max-width: 429px) {
+  .brand img { display: none; }
+}
 @media (max-width: 349px) {
+  .brand img { display: block; }
   .brand-name { display: none; }
 }
 
@@ -327,7 +334,7 @@ a { color: var(--green); }
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--tan);
+  color: var(--tan-text);
   margin-bottom: 0.5rem;
 }
 .section-green .kicker { color: var(--tan-soft); }
@@ -368,7 +375,7 @@ a { color: var(--green); }
   margin-top: 0.15rem;
 }
 .product-card .pc-price strong {
-  color: var(--tan);
+  color: var(--tan-text);
   font-size: 1.05rem;
   font-variant-numeric: tabular-nums;
 }
@@ -593,6 +600,6 @@ a { color: var(--green); }
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--tan);
+  color: var(--tan-text);
 }
 .yard-card dd { margin: 0.15rem 0 0; }
