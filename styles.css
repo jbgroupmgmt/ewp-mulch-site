@@ -1,0 +1,593 @@
+/* EWP Mulch — ewpmulch.com
+   Palette sampled from images/logo.png:
+   cream #F8F3E8 · deep green #313427 · warm tan #937C4F */
+
+:root {
+  --cream: #F8F3E8;
+  --cream-deep: #EFE8D6;
+  --card: #FFFDF6;
+  --green: #313427;
+  --green-2: #40452F;
+  --tan: #937C4F;
+  --tan-soft: #C9BA94;
+  --line: #E1D8C1;
+  --ink: #2E3126;
+  --muted: #6E6753;
+  --serif: Georgia, "Times New Roman", Times, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--cream);
+  -webkit-text-size-adjust: 100%;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  color: var(--green);
+  line-height: 1.15;
+  margin: 0 0 0.6em;
+}
+
+h1 { font-size: clamp(2rem, 6vw, 3rem); }
+h2 { font-size: clamp(1.55rem, 4.5vw, 2.15rem); }
+h3 { font-size: clamp(1.15rem, 3vw, 1.35rem); }
+
+p { margin: 0 0 1em; }
+
+a { color: var(--green); }
+
+.container {
+  width: min(100% - 2.5rem, 68rem);
+  margin-inline: auto;
+}
+
+.narrow { max-width: 46rem; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--green);
+  color: var(--cream);
+  padding: 0.5rem 1rem;
+  z-index: 100;
+}
+.skip-link:focus { left: 0; }
+
+/* Hatched accent rule, echoing the strip under the logo wordmark */
+.rule {
+  display: block;
+  width: 76px;
+  height: 5px;
+  margin: 1rem 0 1.5rem;
+  background: repeating-linear-gradient(115deg,
+    var(--tan) 0, var(--tan) 4px, transparent 4px, transparent 8px);
+}
+.rule.centered { margin-inline: auto; }
+.on-green .rule { opacity: 0.9; }
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-block;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.2;
+  text-decoration: none;
+  text-align: center;
+  padding: 0.85rem 1.5rem;
+  border: 2px solid transparent;
+  border-radius: 4px;
+}
+
+.btn-solid {
+  background: var(--green);
+  color: var(--cream);
+  border-color: var(--green);
+}
+.btn-solid:hover { background: var(--green-2); border-color: var(--green-2); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--green);
+  border-color: var(--green);
+}
+.btn-outline:hover { background: rgba(49, 52, 39, 0.08); }
+
+/* variants for use on the deep-green bands */
+.btn-cream {
+  background: var(--cream);
+  color: var(--green);
+  border-color: var(--cream);
+}
+.btn-cream:hover { background: #fff; border-color: #fff; }
+
+.btn-outline-cream {
+  background: transparent;
+  color: var(--cream);
+  border-color: var(--tan-soft);
+}
+.btn-outline-cream:hover { background: rgba(248, 243, 232, 0.12); }
+
+/* ---------- Header ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--cream);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 0.6rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+  margin-right: auto;
+}
+
+.brand img { width: auto; height: 44px; }
+
+.brand-name {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: 0.01em;
+  color: var(--green);
+  white-space: nowrap;
+}
+
+.site-nav ul {
+  display: flex;
+  gap: 1.4rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-nav a {
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: var(--green);
+  padding: 0.35rem 0;
+  border-bottom: 2px solid transparent;
+}
+
+.site-nav a:hover { border-bottom-color: var(--tan-soft); }
+.site-nav a[aria-current="page"] { border-bottom-color: var(--tan); }
+
+.phone-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--green);
+  color: var(--cream);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  padding: 0.55rem 0.9rem;
+  border-radius: 4px;
+}
+.phone-btn:hover { background: var(--green-2); }
+.phone-btn svg { flex: none; }
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.5rem 0.6rem;
+  cursor: pointer;
+  color: var(--green);
+}
+
+@media (max-width: 767px) {
+  .brand img { height: 38px; }
+  .brand-name { font-size: 1.05rem; }
+  .phone-btn { font-size: 0.85rem; padding: 0.5rem 0.65rem; }
+
+  .nav-toggle { display: inline-flex; align-items: center; }
+
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--cream);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 8px 16px rgba(49, 52, 39, 0.08);
+  }
+  body.nav-open .site-nav { display: block; }
+  .site-nav ul {
+    flex-direction: column;
+    gap: 0;
+    padding: 0.5rem 1.25rem 1rem;
+  }
+  .site-nav a {
+    display: block;
+    padding: 0.7rem 0;
+    font-size: 1.05rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .site-nav li:last-child a { border-bottom: none; }
+  .site-nav a[aria-current="page"] { color: var(--tan); }
+}
+
+@media (max-width: 389px) {
+  .brand-name { display: none; }
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  background: var(--green);
+  color: var(--cream);
+  overflow: hidden;
+}
+
+/* Empty media layer. When a wide yard photo is ready, drop a <picture> inside
+   .hero-media in index.html — the ::after overlay keeps the text readable.
+   Nothing else needs to change. */
+.hero-media {
+  position: absolute;
+  inset: 0;
+}
+.hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(49, 52, 39, 0.65);
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  padding-block: 4rem 4.5rem;
+  max-width: 44rem;
+}
+
+.hero h1 { color: var(--cream); margin-bottom: 0.4em; }
+
+.hero .tagline {
+  font-size: clamp(1.05rem, 3vw, 1.25rem);
+  color: rgba(248, 243, 232, 0.88);
+  max-width: 34rem;
+  margin-bottom: 1.75rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media (min-width: 768px) {
+  .hero-inner { padding-block: 6rem 6.5rem; }
+}
+
+/* ---------- Sections ---------- */
+
+.section { padding-block: 3.25rem; }
+.section-white { background: var(--card); border-block: 1px solid var(--line); }
+.section-green { background: var(--green); color: var(--cream); }
+.section-green h2, .section-green h3 { color: var(--cream); }
+.section-green a:not(.btn) { color: var(--tan-soft); }
+
+@media (min-width: 768px) {
+  .section { padding-block: 4.5rem; }
+}
+
+.section-intro { max-width: 44rem; }
+
+.kicker {
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tan);
+  margin-bottom: 0.5rem;
+}
+.section-green .kicker { color: var(--tan-soft); }
+
+/* ---------- Product strip ---------- */
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.product-card {
+  display: block;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--ink);
+}
+.product-card:hover { border-color: var(--tan-soft); }
+.product-card img { aspect-ratio: 3 / 2; object-fit: cover; width: 100%; }
+
+.product-card .pc-body { padding: 0.7rem 0.85rem 0.85rem; }
+
+.product-card .pc-name {
+  font-family: var(--serif);
+  font-weight: 700;
+  color: var(--green);
+  font-size: 1.02rem;
+}
+
+.product-card .pc-price {
+  font-size: 0.92rem;
+  color: var(--muted);
+  margin-top: 0.15rem;
+}
+.product-card .pc-price strong {
+  color: var(--tan);
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Two-up cards (residential / commercial) ---------- */
+
+.card-grid {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+@media (min-width: 700px) {
+  .card-grid { grid-template-columns: 1fr 1fr; }
+  .card-grid.thirds { grid-template-columns: repeat(3, 1fr); }
+}
+
+.info-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--tan);
+  border-radius: 6px;
+  padding: 1.5rem 1.5rem 1.25rem;
+}
+.info-card h3 { margin-bottom: 0.4em; }
+.info-card p:last-child { margin-bottom: 0; }
+
+.card-link { font-weight: 700; text-decoration: none; }
+.card-link:hover { text-decoration: underline; }
+
+/* ---------- Fact lists (delivery bullets) ---------- */
+
+.fact-list {
+  list-style: none;
+  margin: 1.25rem 0 1.75rem;
+  padding: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.fact-list li {
+  padding-left: 1.6rem;
+  position: relative;
+}
+
+.fact-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 0.7rem;
+  height: 0.7rem;
+  background: var(--tan);
+  border-radius: 2px;
+}
+
+/* ---------- Price tables ---------- */
+
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 1.25rem 0 0;
+}
+
+.price-table th,
+.price-table td {
+  padding: 0.9rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+.price-table thead th {
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cream);
+  background: var(--green);
+  border-bottom: none;
+}
+
+.price-table tbody tr:last-child th,
+.price-table tbody tr:last-child td { border-bottom: none; }
+
+.price-table tbody th[scope="row"] {
+  font-family: var(--serif);
+  font-size: 1.08rem;
+  color: var(--green);
+  font-weight: 700;
+}
+
+.price-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 1.12rem;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.prod-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.prod-cell img {
+  width: 56px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 4px;
+  flex: none;
+}
+
+.note-box {
+  background: var(--cream-deep);
+  border-left: 4px solid var(--tan);
+  padding: 0.85rem 1.1rem;
+  border-radius: 0 4px 4px 0;
+  margin: 1.25rem 0 0;
+  font-weight: 600;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  background: var(--green);
+  color: rgba(248, 243, 232, 0.85);
+  margin-top: 3rem;
+}
+
+.footer-grid {
+  display: grid;
+  gap: 2rem;
+  padding-block: 3rem 2rem;
+}
+
+@media (min-width: 700px) {
+  .footer-grid { grid-template-columns: 1.3fr 1fr 1fr 1fr; }
+}
+
+.site-footer h2 {
+  color: var(--tan-soft);
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.footer-brand {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--cream);
+  margin-bottom: 0.4rem;
+}
+
+.site-footer p { margin: 0 0 0.35rem; }
+.site-footer address { font-style: normal; }
+
+.site-footer a { color: var(--cream); }
+.site-footer a:hover { color: #fff; }
+
+.footer-phone {
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.insta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  text-decoration: none;
+  margin-top: 0.35rem;
+}
+.insta-link svg { flex: none; }
+
+.footer-bottom {
+  border-top: 1px solid rgba(248, 243, 232, 0.18);
+  padding-block: 1.1rem;
+  font-size: 0.88rem;
+  color: rgba(248, 243, 232, 0.6);
+}
+
+/* ---------- Misc pages ---------- */
+
+.page-head { padding-block: 2.75rem 0.5rem; }
+
+.error-page { text-align: center; padding-block: 5rem 6rem; }
+.error-page .rule { margin-inline: auto; }
+
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.yard-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--tan);
+  border-radius: 6px;
+  padding: 1.75rem;
+  margin-top: 2rem;
+}
+
+.yard-card dl { margin: 0 0 1.25rem; display: grid; gap: 0.9rem; }
+.yard-card dt {
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--tan);
+}
+.yard-card dd { margin: 0.15rem 0 0; }
