@@ -215,9 +215,11 @@ a { color: var(--green); }
 }
 
 @media (max-width: 767px) {
-  .brand img { height: 38px; }
-  .brand-name { font-size: 1.05rem; }
-  .phone-btn { font-size: 0.85rem; padding: 0.5rem 0.65rem; }
+  .header-inner { gap: 0.5rem; }
+  .brand { gap: 0.4rem; flex-shrink: 0; }
+  .brand img { height: 36px; }
+  .brand-name { font-size: 1rem; }
+  .phone-btn { font-size: 0.82rem; padding: 0.5rem 0.55rem; gap: 0.3rem; }
 
   .nav-toggle { display: inline-flex; align-items: center; }
 
@@ -247,7 +249,7 @@ a { color: var(--green); }
   .site-nav a[aria-current="page"] { color: var(--tan); }
 }
 
-@media (max-width: 389px) {
+@media (max-width: 349px) {
   .brand-name { display: none; }
 }
 
@@ -466,9 +468,12 @@ a { color: var(--green); }
   text-align: right;
   font-variant-numeric: tabular-nums;
   font-weight: 700;
+  white-space: nowrap;
+}
+
+.price-table td.num {
   font-size: 1.12rem;
   color: var(--ink);
-  white-space: nowrap;
 }
 
 .prod-cell {
