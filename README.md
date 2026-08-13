@@ -144,9 +144,11 @@ The site deploys from a GitHub repository, so updates later are just
 To update prices, edit `pricing.html` (both the table and the small prices on
 the homepage cards in `index.html`).
 
-## Adding the hero photo later
+## Swapping the hero photo
 
-When there's a wide yard photo, drop it into `images/` and add a `<picture>`
-element inside the `<div class="hero-media">` block near the top of
-`index.html` — there's a comment there showing exactly what to paste. The
-dark overlay that keeps the text readable is already in the CSS.
+The homepage hero photo lives in the `<div class="hero-media">` block near
+the top of `index.html` (currently the grinding photo). To change it, replace
+the filenames in that `<picture>` element with a new image's files. The dark
+overlay that keeps the headline readable is in the CSS and applies to any
+photo automatically. Screens 900px and wider use the `-wide` 21:9 crop;
+phones use the standard frame.

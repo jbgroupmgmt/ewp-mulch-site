@@ -506,6 +506,52 @@ a { color: var(--green); }
   font-weight: 600;
 }
 
+/* ---------- Content photography ---------- */
+
+/* Full-width banner strip above tables/sections */
+.photo-band {
+  width: 100%;
+  border-radius: 6px;
+  object-fit: cover;
+  aspect-ratio: 3 / 2;
+  margin-top: 1.25rem;
+}
+@media (min-width: 768px) {
+  .photo-band { aspect-ratio: 5 / 2; }
+}
+
+/* In-article photo inside a narrow text column */
+.content-photo {
+  width: 100%;
+  border-radius: 6px;
+  margin: 1.5rem 0;
+}
+.content-photo.portrait {
+  max-width: 24rem;
+  margin-inline: auto;
+}
+
+/* Text + photo two-up: stacked on phones, side by side from 768px */
+.media-split {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+@media (min-width: 768px) {
+  .media-split { grid-template-columns: 1.15fr 1fr; gap: 3rem; }
+}
+.split-photo img {
+  width: 100%;
+  border-radius: 6px;
+}
+.split-photo .ph-portrait {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+@media (min-width: 768px) {
+  .split-photo .ph-portrait { aspect-ratio: 3 / 4; }
+}
+
 /* ---------- Footer ---------- */
 
 .site-footer {
