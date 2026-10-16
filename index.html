@@ -49,6 +49,16 @@
     "sameAs": ["https://www.instagram.com/ewp.mulch/"]
   }
   </script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script>
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest('a[href^="tel:"]');
+      if (link) window.va('event', { name: 'Phone Click', data: { page: location.pathname, label: link.textContent.trim().slice(0, 50) || 'icon' } });
+    });
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
